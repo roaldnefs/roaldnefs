@@ -1,7 +1,8 @@
-import feedparser
-import time
 import re
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from os import path
+from urllib.request import urlopen
 
 
 def open_readme():
@@ -18,7 +19,7 @@ def write_readme(updated):
 def modify_readme(readme, text, identifier=''):
     start_tag = f'{identifier}_START'
     end_tag = f'{identifier}_END'
-    return re.sub(f'(?<=<!-- {start_tag} -->).*?(?=<!-- {end_tag} -->)', text, readme, flags=re.DOTALL)
+    return re.sub(f'(?<=<!-- {start_tag} -->).*?(?=<!-- {end_tag} -->)', lambda _: text, readme, flags=re.DOTALL)
 
 
 def list_featured_posts(feed):
@@ -26,21 +27,23 @@ def list_featured_posts(feed):
     List the featured posts from the RSS feed.
     """
     posts = []
-    feed = feedparser.parse(feed)
-    for entry in feed.entries:
+    for item in ET.fromstring(feed).iter('item'):
         # Check if the post is featured
-        featured = entry.get('featured', 'no')
-        if featured != 'yes':
+        if item.findtext('featured') != 'yes':
             continue
-        title = entry['title']
-        link = entry['link']
-        published = time.strftime('%Y-%m-%d', entry['published_parsed'])
+        title = item.findtext('title')
+        link = item.findtext('link')
+        published = parsedate_to_datetime(item.findtext('pubDate')).strftime('%Y-%m-%d')
         posts.append(f"- [{title}]({link}) ({published})")
+    if not posts:
+        raise ValueError('no featured posts found in feed')
     return '\n' + '\n'.join(posts) + '\n'
 
 
 def main():
-    posts = list_featured_posts("https://roaldnefs.com/posts/index.xml")
+    with urlopen("https://roaldnefs.com/rss.xml") as response:
+        feed = response.read()
+    posts = list_featured_posts(feed)
     original = open_readme()
     updated = modify_readme(original, posts, identifier='BLOG')
     write_readme(updated)
