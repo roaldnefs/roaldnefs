@@ -10,6 +10,7 @@ Please find me on [LinkedIn](https://www.linkedin.com/in/roaldnefs/) for a more 
 In the overview below you will find the featured [posts](https://roaldnefs.com/posts/) of my [blog](https://roaldnefs.com/), automatically updated by [GitHub Actions](https://github.com/roaldnefs/roaldnefs/actions?query=workflow%3A%22Update+README.md%22):
 
 <!-- BLOG_START -->
+- [The Week Post-Quantum Stopped Being About Quantum](https://roaldnefs.com/posts/2026/12/the-week-post-quantum-stopped-being-about-quantum/) (2026-12-08)
 - [Your Coding Agent Runs as You](https://roaldnefs.com/posts/2026/11/your-coding-agent-runs-as-you/) (2026-11-12)
 - [Building a Car Hacking Test Bench](https://roaldnefs.com/posts/2026/01/building-a-car-hacking-test-bench/) (2026-01-04)
 - [How to extract an AppImage and add it to the Ubuntu Sidebar](https://roaldnefs.com/posts/2024/12/how-to-extract-an-appimage-and-add-it-to-the-ubuntu-sidebar/) (2024-12-25)
